@@ -1,0 +1,13 @@
+# TLS 憑證由板子自動產生，不可上傳
+certs/
+*.pem
+# 第一次執行時由板子下載的語音模型
+python/models/asr-refine/
+# 歷次成績，只存在板子上
+/data/
+.cache/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.DS_Store

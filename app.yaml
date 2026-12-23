@@ -1,0 +1,6 @@
+name: AI Presentation Coach
+icon: 🎤
+description: AI 上台報告教練，用筆電的鏡頭和麥克風分析報告表現，並在 UNO Q 的 LED 上即時提醒。
+
+bricks:
+  - arduino:web_ui

@@ -1,0 +1,3 @@
+ai-edge-litert==2.5.0
+opencc-python-reimplemented==0.1.7
+sherpa-onnx==2.0.4

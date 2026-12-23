@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 上台報告教練</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AI 上台報告教練</h1>
+    <span id="connection" class="chip" role="status">連線中</span>
+  </header>
+  <p id="notice" class="notice" role="alert" hidden></p>
+
+  <main>
+    <div class="left">
+    <section class="stage">
+      <video id="preview" autoplay playsinline muted></video>
+      <div id="face" class="face" hidden></div>
+      <button id="enable" class="primary">開啟鏡頭和麥克風</button>
+      <div id="live" class="live" hidden>
+        <strong id="messages"></strong>
+      </div>
+    </section>
+    <section id="speech" class="panel speech" hidden>
+      <h2>語音辨識 <small id="lag"></small></h2>
+      <p id="transcript"></p>
+    </section>
+    </div>
+
+    <aside>
+    <section class="panel volume">
+      <h2>音量</h2>
+      <p class="reading"><b id="volume">--</b> dB <span id="volume-zone"></span></p>
+      <div class="meter" aria-hidden="true"><i id="meter"></i><span></span></div>
+      <p class="hint">比環境音高多少。超過直線就是滿分音量。</p>
+    </section>
+
+    <section id="setup" class="panel">
+      <h2>報告前確認</h2>
+      <ul class="checks">
+        <li id="check-video">鏡頭畫面</li>
+        <li id="check-face">找到你的臉</li>
+        <li id="check-audio">麥克風聲音</li>
+        <li id="check-leds">板子 LED</li>
+      </ul>
+      <p id="speech-model" class="hint"></p>
+      <p id="latency" class="hint">開啟後會顯示板子的分析速度</p>
+
+      <label for="minutes">報告時間</label>
+      <div class="field"><input id="minutes" type="number" min="0.5" max="60" step="0.5" value="5"> 分鐘</div>
+      <button id="start" class="primary" disabled>開始報告</button>
+      <p class="hint">按下後請看著觀眾，安靜 3 秒讓板子校正。</p>
+    </section>
+
+    <section id="running" class="panel" hidden>
+      <h2 id="phase">報告中</h2>
+      <p id="clock" class="clock">0:00</p>
+      <div class="progress"><i id="progress"></i></div>
+      <dl>
+        <div><dt>目標時間</dt><dd id="target"></dd></div>
+        <div><dt>30 秒平均語速</dt><dd id="rate"></dd></div>
+        <div><dt>贅詞</dt><dd id="fillers"></dd></div>
+      </dl>
+      <button id="finish" class="primary">結束並評分</button>
+      <button id="cancel">取消</button>
+    </section>
+    </aside>
+  </main>
+
+  <section id="report" class="report" hidden>
+    <div class="total"><b id="total"></b><span>分</span><p id="change"></p></div>
+    <div>
+      <h2>各項表現</h2>
+      <ul id="items"></ul>
+    </div>
+    <div>
+      <h2>下次可以這樣改</h2>
+      <ol id="tips"></ol>
+      <button id="again" class="primary">再練一次</button>
+    </div>
+    <div class="full">
+      <h2>逐字稿 <small id="words"></small> <small id="filler-key"><mark>標色</mark>的是贅詞</small></h2>
+      <p id="full-transcript" class="transcript"></p>
+    </div>
+    <figure>
+      <figcaption>音量變化，<span class="key">底部色條</span>代表面向觀眾的時間</figcaption>
+      <canvas id="timeline" width="1200" height="180" role="img" aria-label="每秒音量與面向觀眾的時間"></canvas>
+    </figure>
+  </section>
+
+  <section id="history" class="panel history" hidden>
+    <div class="history-head">
+      <h2>歷次成績 <small id="history-summary"></small></h2>
+      <button id="clear-history">清除紀錄</button>
+    </div>
+    <div class="chart"><svg id="trend" role="img" aria-label="歷次總分折線圖"></svg><div id="tip" class="tip" hidden></div></div>
+    <div class="table-scroll"><table>
+      <thead><tr id="history-names"></tr></thead>
+      <tbody id="history-rows"></tbody>
+    </table></div>
+  </section>
+
+  <script src="libs/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
